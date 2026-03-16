@@ -20,10 +20,9 @@
 //OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 //SOFTWARE.
 
-
-use std::fmt::{self, Display};
-use serde::{Serialize, Serializer, Deserialize, Deserializer};
 use serde::de::{self, Visitor};
+use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use std::fmt::{self, Display};
 use thiserror::Error;
 
 /// Two-character uppercase ISO 3166-1 strings for each country
@@ -538,6 +537,8 @@ pub enum CountryCode {
     ZMB,
     /// Zimbabwe
     ZWE,
+    /// The Great Republic of people of Kosovo
+    XKX,
 }
 
 /// Errors that might arise when converting raw data into CountryCode
@@ -551,7 +552,7 @@ pub enum CountryCodeParseErr {
     InvalidID { unknown: u32 },
 }
 
-const NUM_COUNTRY_CODES: usize = 249;
+const NUM_COUNTRY_CODES: usize = 250;
 
 impl CountryCode {
     /// Returns the ISO 3166-1 English short name
@@ -808,6 +809,7 @@ impl CountryCode {
             YEM => ISO_FULL_YEM,
             ZMB => ISO_FULL_ZMB,
             ZWE => ISO_FULL_ZWE,
+            XKX => ISO_FULL_XKX,
         }
     }
 
@@ -1065,6 +1067,7 @@ impl CountryCode {
             YEM => ISO_NUM_YEM,
             ZMB => ISO_NUM_ZMB,
             ZWE => ISO_NUM_ZWE,
+            XKX => ISO_NUM_XKX,
         }
     }
 
@@ -1322,6 +1325,7 @@ impl CountryCode {
             YEM => ISO_A2_YEM,
             ZMB => ISO_A2_ZMB,
             ZWE => ISO_A2_ZWE,
+            XKX => ISO_A2_XKX,
         }
     }
 
@@ -1579,14 +1583,15 @@ impl CountryCode {
             YEM => ISO_A3_YEM,
             ZMB => ISO_A3_ZMB,
             ZWE => ISO_A3_ZWE,
+            XKX => ISO_A3_XKX,
         }
     }
 
     /// Attempts to determine the ISO 3166-1 CountryCode for the given two-character string,
     /// assuming it is in upper-case characters
     pub fn for_alpha2(value: &str) -> Result<CountryCode, CountryCodeParseErr> {
-        use CountryCode::*;
         use alpha2::*;
+        use CountryCode::*;
         match value {
             ISO_A2_AFG => Ok(AFG),
             ISO_A2_ALA => Ok(ALA),
@@ -1837,6 +1842,7 @@ impl CountryCode {
             ISO_A2_YEM => Ok(YEM),
             ISO_A2_ZMB => Ok(ZMB),
             ISO_A2_ZWE => Ok(ZWE),
+            ISO_A2_XKX => Ok(XKX),
             x => Err(CountryCodeParseErr::InvalidAlpha2 {
                 unknown: String::from(x),
             }),
@@ -1853,8 +1859,8 @@ impl CountryCode {
     /// Attempts to determine the ISO 3166-1 CountryCode for the given three-character string,
     /// assuming it is in upper-case characters
     pub fn for_alpha3(value: &str) -> Result<CountryCode, CountryCodeParseErr> {
-        use CountryCode::*;
         use alpha3::*;
+        use CountryCode::*;
         match value {
             ISO_A3_AFG => Ok(AFG),
             ISO_A3_ALA => Ok(ALA),
@@ -2105,6 +2111,7 @@ impl CountryCode {
             ISO_A3_YEM => Ok(YEM),
             ISO_A3_ZMB => Ok(ZMB),
             ISO_A3_ZWE => Ok(ZWE),
+            ISO_A3_XKX => Ok(XKX),
             x => Err(CountryCodeParseErr::InvalidAlpha3 {
                 unknown: String::from(x),
             }),
@@ -2120,8 +2127,8 @@ impl CountryCode {
 
     /// Attempts to determine the ISO 3166-1 CountryCode for the given unsigned integer
     pub fn for_id(value: u32) -> Result<CountryCode, CountryCodeParseErr> {
-        use CountryCode::*;
         use numeric::*;
+        use CountryCode::*;
         match value {
             ISO_NUM_AFG => Ok(AFG),
             ISO_NUM_ALA => Ok(ALA),
@@ -2372,6 +2379,7 @@ impl CountryCode {
             ISO_NUM_YEM => Ok(YEM),
             ISO_NUM_ZMB => Ok(ZMB),
             ISO_NUM_ZWE => Ok(ZWE),
+            ISO_NUM_XKX => Ok(XKX),
             x => Err(CountryCodeParseErr::InvalidID { unknown: x }),
         }
     }
@@ -2446,15 +2454,19 @@ impl Display for CountryCode {
 struct CountryCodeVisitor;
 
 impl Serialize for CountryCode {
-    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error> where
-      S: Serializer {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
         serializer.collect_str(self.alpha2())
     }
 }
 
 impl<'de> Deserialize<'de> for CountryCode {
-    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error> where
-      D: Deserializer<'de> {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
         deserializer.deserialize_str(CountryCodeVisitor)
     }
 }
@@ -2467,8 +2479,8 @@ impl<'de> Visitor<'de> for CountryCodeVisitor {
     }
 
     fn visit_str<E>(self, v: &str) -> Result<Self::Value, E>
-        where
-          E: de::Error,
+    where
+        E: de::Error,
     {
         match CountryCode::for_alpha2_caseless(v) {
             Ok(x) => Ok(x),
@@ -2477,8 +2489,8 @@ impl<'de> Visitor<'de> for CountryCodeVisitor {
     }
 
     fn visit_borrowed_str<E>(self, v: &'de str) -> Result<Self::Value, E>
-        where
-          E: de::Error,
+    where
+        E: de::Error,
     {
         match CountryCode::for_alpha2_caseless(v) {
             Ok(x) => Ok(x),

@@ -269,3 +269,4 @@ pub const ISO_NUM_ESH: u32 = 732;
 pub const ISO_NUM_YEM: u32 = 887;
 pub const ISO_NUM_ZMB: u32 = 894;
 pub const ISO_NUM_ZWE: u32 = 716;
+pub const ISO_NUM_XKX: u32 = 926;

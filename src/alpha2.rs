@@ -269,3 +269,4 @@ pub const ISO_A2_ESH: &str = "EH";
 pub const ISO_A2_YEM: &str = "YE";
 pub const ISO_A2_ZMB: &str = "ZM";
 pub const ISO_A2_ZWE: &str = "ZW";
+pub const ISO_A2_XKX: &str = "XK";

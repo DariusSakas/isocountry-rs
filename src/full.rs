@@ -20,7 +20,6 @@
 //OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 //SOFTWARE.
 
-
 pub const ISO_FULL_AFG: &str = "Afghanistan";
 pub const ISO_FULL_ALA: &str = "Åland Islands";
 pub const ISO_FULL_ALB: &str = "Albania";
@@ -270,3 +269,4 @@ pub const ISO_FULL_ESH: &str = "Western Sahara";
 pub const ISO_FULL_YEM: &str = "Yemen";
 pub const ISO_FULL_ZMB: &str = "Zambia";
 pub const ISO_FULL_ZWE: &str = "Zimbabwe";
+pub const ISO_FULL_XKX: &str = "Kosovo";
